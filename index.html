@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة أعمال م. محمد المقدم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #3b82f6;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --border: #cbd5e1;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+        * {
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 15px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        header h1 {
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+        }
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: var(--card);
+            color: var(--text);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: all 0.2s;
+        }
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        .section {
+            display: none;
+            background: var(--card);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .section.active {
+            display: block;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: #f8fafc;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--secondary);
+            background: white;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .stat-card h3 {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 5px;
+        }
+        .stat-card .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .table-responsive {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            padding: 12px 10px;
+            text-align: right;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+        th {
+            background-color: #f8fafc;
+            font-weight: 700;
+        }
+        .btn-delete {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        .filter-bar {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .filter-bar input {
+            max-width: 200px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>م. محمد المقدم</h1>
+        <p>لخدمات الدش والشاشات ووصلات الماتشات</p>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('add-tab', this)">➕ تسجيل أوردر جديد</button>
+        <button class="tab-btn" onclick="switchTab('report-tab', this)">📊 الحسابات والأوردرات</button>
+    </div>
+
+    <!-- قسم تسجيل الأوردر -->
+    <div id="add-tab" class="section active">
+        <form id="orderForm">
+            <div class="form-group">
+                <label>اسم العميل</label>
+                <input type="text" id="clientName" placeholder="اكتب اسم العميل هنا..." required>
+            </div>
+
+            <div class="form-group">
+                <label>نوع الخدمة</label>
+                <select id="serviceType" required>
+                    <option value="" disabled selected>-- اختر الخدمة المنفذة --</option>
+                    <option value="صيانة دش">صيانة دش</option>
+                    <option value="تركيب دش">تركيب دش</option>
+                    <option value="تركيب شاشة">تركيب شاشة</option>
+                    <option value="صيانة وصلة ماتشات">صيانة وصلة ماتشات</option>
+                    <option value="تركيب وصلة ماتشات">تركيب وصلة ماتشات</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>المبلغ المدفوع (جنيه)</label>
+                <input type="number" id="amount" placeholder="0" min="0" required>
+            </div>
+
+            <div class="form-group">
+                <label>التاريخ</label>
+                <input type="date" id="orderDate" required>
+            </div>
+
+            <button type="submit" class="btn-submit">حفظ الأوردر</button>
+        </form>
+    </div>
+
+    <!-- قسم الحسابات والأوردرات -->
+    <div id="report-tab" class="section">
+        <div class="filter-bar">
+            <label style="margin:0;">اختر الشهر:</label>
+            <input type="month" id="monthFilter" onchange="renderOrders()">
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>إجمالي أوردرات الشهر</h3>
+                <div class="value" id="totalOrders">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>إجمالي الدخل (جنيه)</h3>
+                <div class="value" id="totalIncome">0</div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>التاريخ</th>
+                        <th>العميل</th>
+                        <th>الخدمة</th>
+                        <th>المبلغ</th>
+                        <th>حذف</th>
+                    </tr>
+                </thead>
+                <tbody id="ordersList">
+                    <!-- البيانات هتظهر هنا -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    // تعيين تاريخ اليوم والشهر الحالي تلقائياً عند فتح الصفحة
+    document.addEventListener('DOMContentLoaded', () => {
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('orderDate').value = today;
+        document.getElementById('monthFilter').value = today.slice(0, 7);
+        renderOrders();
+    });
+
+    // التنقل بين التبويبات
+    function switchTab(tabId, btn) {
+        document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        btn.classList.add('active');
+        if (tabId === 'report-tab') renderOrders();
+    }
+
+    // حفظ الأوردر في ذاكرة المتصفح (LocalStorage)
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const order = {
+            id: Date.now(),
+            client: document.getElementById('clientName').value,
+            service: document.getElementById('serviceType').value,
+            amount: parseFloat(document.getElementById('amount').value),
+            date: document.getElementById('orderDate').value
+        };
+
+        let orders = JSON.parse(localStorage.getItem('m_elmokadem_orders')) || [];
+        orders.push(order);
+        localStorage.setItem('m_elmokadem_orders', JSON.stringify(orders));
+
+        // تفريغ الخانات وإرجاع التاريخ لليوم
+        this.reset();
+        document.getElementById('orderDate').value = new Date().toISOString().split('T')[0];
+        alert('تم تسجيل الأوردر بنجاح!');
+    });
+
+    // عرض الأوردرات وحساب إجمالي الشهر
+    function renderOrders() {
+        const selectedMonth = document.getElementById('monthFilter').value;
+        const orders = JSON.parse(localStorage.getItem('m_elmokadem_orders')) || [];
+        const tbody = document.getElementById('ordersList');
+        
+        tbody.innerHTML = '';
+        let totalCount = 0;
+        let totalMoney = 0;
+
+        // فلترة الأوردرات حسب الشهر المختار وترتيبها من الأحدث للأقدم
+        const filteredOrders = orders
+            .filter(o => o.date.startsWith(selectedMonth))
+            .sort((a, b) => new Date(b.date) - new Date(a.date));
+
+        filteredOrders.forEach(order => {
+            totalCount++;
+            totalMoney += order.amount;
+
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${order.date}</td>
+                <td>${order.client}</td>
+                <td>${order.service}</td>
+                <td><strong>${order.amount} ج</strong></td>
+                <td><button class="btn-delete" onclick="deleteOrder(${order.id})">حذف</button></td>
+            `;
+            tbody.appendChild(tr);
+        });
+
+        document.getElementById('totalOrders').textContent = totalCount;
+        document.getElementById('totalIncome').textContent = totalMoney.toLocaleString();
+    }
+
+    // حذف أوردر
+    function deleteOrder(id) {
+        if(confirm('هل أنت متأكد من حذف هذا الأوردر؟')) {
+            let orders = JSON.parse(localStorage.getItem('m_elmokadem_orders')) || [];
+            orders = orders.filter(o => o.id !== id);
+            localStorage.setItem('m_elmokadem_orders', JSON.stringify(orders));
+            renderOrders();
+        }
+    }
+</script>
+
+</body>
+</html>
